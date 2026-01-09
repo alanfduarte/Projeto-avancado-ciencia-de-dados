@@ -1,0 +1,22 @@
+data:
+  dataset_size: 5000
+  raw_filename: churn_raw.csv
+  processed_filename: churn_processed.csv
+  target_col: churn
+  churn_positive_label: "Yes"
+split:
+  test_size: 0.2
+  val_size: 0.2
+  random_seed: 42
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 500
+    class_weight: balanced
+  gradient_boosting:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 3
+    random_state: 42
+evaluation:
+  thresholds: [0.3, 0.5, 0.7]
